@@ -3,6 +3,7 @@ export interface ContentItem {
   Description: string;
   Image: string;
   Link: string;
+  Date?: string;
 }
 
 export interface Content {
@@ -118,55 +119,64 @@ export const content: Content = {
       Title: "Kubernetes NodePort vs LoadBalancer vs Ingress? When should I use what?",
       Description: "Learn about the different ways to expose your Kubernetes services, and when to use which",
       Image: "https://cdn-images-1.medium.com/max/1200/1*CdyUtG-8CfGu2oFC5s0KwA.png",
-      Link: "https://medium.com/google-cloud/kubernetes-nodeport-vs-loadbalancer-vs-ingress-when-should-i-use-what-922f010849e0"
+      Link: "https://medium.com/google-cloud/kubernetes-nodeport-vs-loadbalancer-vs-ingress-when-should-i-use-what-922f010849e0",
+      Date: "2018-03-11"
     },
     {
       Title: "Get THREE times the capacity for your Kubernetes Cluster for FREE!",
       Description: "See how Preemtible VMs can dramatically cut your GKE costs without sacrificing performance or reliability",
       Image: "https://cdn-images-1.medium.com/max/800/1*OzX1Ph1h40P_eTMjnLjUyw.png",
-      Link: "https://medium.com/swlh/get-three-times-the-capacity-for-your-kubernetes-cluster-for-free-too-good-to-be-true-6f0c3032c296"
+      Link: "https://medium.com/swlh/get-three-times-the-capacity-for-your-kubernetes-cluster-for-free-too-good-to-be-true-6f0c3032c296",
+      Date: "2018-11-08"
     },
     {
       Title: "No localhost? No problem! Using Google Cloud Shell as my full time development environment.",
       Description: "Developing with just a web browser is a reality thanks to Google Cloud Shell! Super convenient and easy to use, with a lot of powerful features.",
       Image: "https://i.imgur.com/qvT0XS7.png",
-      Link: "https://medium.com/google-cloud/no-localhost-no-problem-using-google-cloud-shell-as-my-full-time-development-environment-22d5a1942439"
+      Link: "https://medium.com/google-cloud/no-localhost-no-problem-using-google-cloud-shell-as-my-full-time-development-environment-22d5a1942439",
+      Date: "2018-06-26"
     },
     {
       Title: "Callbacks, Promises and Async/Await",
       Description: "Asynchronous code in JavaScript can be confusing. Using Promises and Async/Await can make it much nicer!",
       Image: "https://s3.amazonaws.com/media-p.slid.es/thumbnails/1f63654fed63553807ba1609198c788d/thumb.jpg?323253240",
-      Link: "https://medium.com/front-end-weekly/callbacks-promises-and-async-await-ad4756e01d90"
+      Link: "https://medium.com/front-end-weekly/callbacks-promises-and-async-await-ad4756e01d90",
+      Date: "2018-01-10"
     },
     {
       Title: "Kubernetes ConfigMaps and Secrets",
       Description: "Use Kubernetes ConfigMaps and Secrets to store and access dynamic information and keys inside your apps",
       Image: "https://cdn-images-1.medium.com/max/2000/1*W6fl4ve9pzAHHDlQmep08g.png",
-      Link: "https://medium.com/google-cloud/kubernetes-configmaps-and-secrets-68d061f7ab5b"
+      Link: "https://medium.com/google-cloud/kubernetes-configmaps-and-secrets-68d061f7ab5b",
+      Date: "2017-07-13"
     },
     {
       Title: "Three Simple Steps to Save Costs when Prototyping with App Engine Flexible Environment",
       Description: "See how you can save money when getting started with the App Engine Flexible Environment",
       Image: "https://miro.medium.com/max/616/1*VHYGqjhONSJ20pRlIUbg7w.png",
-      Link: "https://medium.com/google-cloud/three-simple-steps-to-save-costs-when-prototyping-with-app-engine-flexible-environment-104fc6736495"
+      Link: "https://medium.com/google-cloud/three-simple-steps-to-save-costs-when-prototyping-with-app-engine-flexible-environment-104fc6736495",
+      Date: "2016-06-28"
     },
     {
       Title: "Sharing Docker Containers in Google Container Registry",
       Description: "Did you know you can share containers between projects? Learn how!",
       Image: "https://i2.wp.com/blog.docker.com/wp-content/uploads/2015/11/logo-title-final-registry-2.png?ssl=1",
-      Link: "https://medium.com/google-cloud/sharing-docker-containers-in-google-container-registry-1e816b88eae9"
+      Link: "https://medium.com/google-cloud/sharing-docker-containers-in-google-container-registry-1e816b88eae9",
+      Date: "2016-09-09"
     },
     {
       Title: "Service Discovery and Configuration on Google Cloud Platform — Spoiler: It's built in!",
       Description: "Use the Google Cloud Metadata service to easily store service discovery and configuration information for your apps",
       Image: "https://cdn-images-1.medium.com/max/2000/1*fLzBAtTHnG-dR8LEedAHrQ.png",
-      Link: "https://medium.com/google-cloud/service-discovery-and-configuration-on-google-cloud-platform-spoiler-it-s-built-in-c741eef6fec2"
+      Link: "https://medium.com/google-cloud/service-discovery-and-configuration-on-google-cloud-platform-spoiler-it-s-built-in-c741eef6fec2",
+      Date: "2016-01-07"
     },
     {
       Title: "Developing for Arduino with Docker and Johnny-Five on MacOS",
       Description: "Docker is great, but it's hard to make it work with USB devices like the Arduino on MacOS. With a few clicks, you can make it work!",
       Image: "https://cdn-images-1.medium.com/max/1200/1*GvT8GiMB-0S9aK5CN91IHg.png",
-      Link: "https://medium.com/google-cloud/developing-for-arduino-with-docker-and-johnny-five-on-osx-cc6813ae6e9d"
+      Link: "https://medium.com/google-cloud/developing-for-arduino-with-docker-and-johnny-five-on-osx-cc6813ae6e9d",
+      Date: "2015-12-23"
     }
   ],
   Videos: [
