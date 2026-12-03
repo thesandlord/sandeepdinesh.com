@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page not found — Sandeep Dinesh" description="That page does not exist.">
+  <section class="relative flex min-h-screen flex-col items-center justify-center px-4 text-center">
+    <p class="font-display text-5xl font-bold tracking-tight text-cyber-accent sm:text-7xl md:text-8xl">404</p>
+    <h1 class="mt-4 font-display text-3xl font-bold text-light-text dark:text-white sm:text-5xl">
+      Page not found
+    </h1>
+    <p class="mt-4 max-w-md text-base text-light-text-muted dark:text-gray-400 sm:text-lg">
+      That link does not go anywhere. The page may have moved, or the address has a typo.
+    </p>
+    <a
+      href="/"
+      class="mt-8 inline-flex items-center gap-2 rounded-full border border-cyber-accent/40 bg-light-surface px-5 py-2.5 text-sm font-medium text-cyber-accent-dim transition-colors hover:border-cyber-accent hover:bg-cyber-accent/10 dark:bg-[#12121a] dark:text-cyber-accent"
+    >
+      Back home
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+      </svg>
+    </a>
+  </section>
+</Layout>
