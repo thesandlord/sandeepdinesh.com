@@ -1,0 +1,208 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { formatPostDate, getListedPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getListedPosts();
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = formatPostDate(post.data.date);
+const dateTime = post.data.date.toISOString().slice(0, 10);
+---
+
+<Layout title={`${post.data.title} — Sandeep Dinesh`} description={post.data.description}>
+  <article class="relative mx-auto max-w-3xl px-4 py-24">
+    <a
+      href="/#Posts"
+      class="inline-flex items-center gap-2 text-sm text-light-text-muted transition-colors hover:text-cyber-accent dark:text-gray-400"
+    >
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+      </svg>
+      Posts
+    </a>
+
+    {post.data.draft && (
+      <p class="mt-8 flex w-fit rounded-full border border-cyber-purple/40 bg-cyber-purple/10 px-3 py-1 text-xs font-medium uppercase tracking-wide text-cyber-purple">
+        Draft — only visible locally
+      </p>
+    )}
+
+    <h1 class="mt-6 font-display text-4xl font-bold tracking-tight text-light-text dark:text-white sm:text-5xl">
+      {post.data.title}
+    </h1>
+    <time datetime={dateTime} class="mt-4 block text-sm text-light-text-muted dark:text-gray-500">
+      {date}
+    </time>
+    <p class="mt-6 text-lg leading-relaxed text-light-text-muted dark:text-gray-300">
+      {post.data.description}
+    </p>
+
+    {post.data.image && (
+      <img
+        src={post.data.image}
+        alt=""
+        class="mt-8 w-full rounded-xl border border-light-border dark:border-white/10"
+      />
+    )}
+
+    <div class="post-body mt-10">
+      <Content />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .post-body :global(h1),
+  .post-body :global(h2),
+  .post-body :global(h3) {
+    font-family: Outfit, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: #18181b;
+  }
+
+  :global(.dark) .post-body :global(h1),
+  :global(.dark) .post-body :global(h2),
+  :global(.dark) .post-body :global(h3) {
+    color: #ffffff;
+  }
+
+  .post-body :global(h1) {
+    margin: 2.5rem 0 1rem;
+    font-size: 2rem;
+  }
+
+  .post-body :global(h2) {
+    margin: 2.25rem 0 0.75rem;
+    font-size: 1.6rem;
+  }
+
+  .post-body :global(h3) {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .post-body :global(p),
+  .post-body :global(li) {
+    color: #52525b;
+    line-height: 1.75;
+  }
+
+  :global(.dark) .post-body :global(p),
+  :global(.dark) .post-body :global(li) {
+    color: #d1d5db;
+  }
+
+  .post-body :global(p) {
+    margin: 0 0 1.1rem;
+  }
+
+  .post-body :global(ul),
+  .post-body :global(ol) {
+    margin: 0 0 1.1rem;
+    padding-left: 1.25rem;
+  }
+
+  .post-body :global(ul) {
+    list-style: disc;
+  }
+
+  .post-body :global(ol) {
+    list-style: decimal;
+  }
+
+  .post-body :global(li) {
+    margin: 0.35rem 0;
+  }
+
+  .post-body :global(li)::marker {
+    color: #00a882;
+  }
+
+  :global(.dark) .post-body :global(li)::marker {
+    color: #00d4aa;
+  }
+
+  .post-body :global(a) {
+    color: #00a882;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  :global(.dark) .post-body :global(a) {
+    color: #00d4aa;
+  }
+
+  .post-body :global(strong) {
+    font-weight: 700;
+    color: #18181b;
+  }
+
+  :global(.dark) .post-body :global(strong) {
+    color: #ffffff;
+  }
+
+  .post-body :global(:not(pre) > code) {
+    border-radius: 0.375rem;
+    background: #f4f4f5;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.9em;
+    color: #00a882;
+  }
+
+  :global(.dark) .post-body :global(:not(pre) > code) {
+    background: rgba(255, 255, 255, 0.08);
+    color: #00d4aa;
+  }
+
+  .post-body :global(pre) {
+    margin: 1.75rem 0;
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    border: 1px solid #e4e4e7;
+    padding: 1rem 1.15rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  :global(.dark) .post-body :global(pre) {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .post-body :global(blockquote) {
+    margin: 1.5rem 0;
+    border-left: 2px solid #00d4aa;
+    padding-left: 1rem;
+  }
+
+  .post-body :global(blockquote p) {
+    font-style: italic;
+  }
+
+  .post-body :global(img) {
+    width: 100%;
+    height: auto;
+    margin: 1.5rem 0;
+    border-radius: 0.75rem;
+  }
+
+  .post-body :global(hr) {
+    margin: 2.5rem 0;
+    border: 0;
+    border-top: 1px solid #e4e4e7;
+  }
+
+  :global(.dark) .post-body :global(hr) {
+    border-top-color: rgba(255, 255, 255, 0.1);
+  }
+</style>

@@ -1,0 +1,157 @@
+<div id="site-grid" class="site-grid absolute inset-0" aria-hidden="true">
+  <div class="grid-layer grid-base"></div>
+  <div class="grid-layer grid-glow"></div>
+  <div class="grid-spot"></div>
+  <div class="grid-cell"></div>
+</div>
+
+<script>
+  const root = document.getElementById('site-grid');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (root && !reduceMotion) {
+    const cell = 64;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let frame = 0;
+    let active = false;
+
+    const renderGlow = () => {
+      root.style.setProperty('--mx', `${currentX}px`);
+      root.style.setProperty('--my', `${currentY}px`);
+    };
+
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.18;
+      currentY += (targetY - currentY) * 0.18;
+      renderGlow();
+
+      if (Math.hypot(targetX - currentX, targetY - currentY) < 0.5) {
+        currentX = targetX;
+        currentY = targetY;
+        renderGlow();
+        frame = 0;
+        return;
+      }
+
+      frame = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        targetX = event.clientX;
+        targetY = event.clientY;
+        root.style.setProperty('--cx', `${Math.floor(event.clientX / cell) * cell}px`);
+        root.style.setProperty('--cy', `${Math.floor(event.clientY / cell) * cell}px`);
+
+        if (!active) {
+          currentX = targetX;
+          currentY = targetY;
+          active = true;
+          root.classList.add('is-active');
+          renderGlow();
+        }
+
+        if (!frame) frame = requestAnimationFrame(tick);
+      },
+      { passive: true },
+    );
+  }
+</script>
+
+<style>
+  .site-grid {
+    --mx: -1000px;
+    --my: -1000px;
+    --cx: -1000px;
+    --cy: -1000px;
+    pointer-events: none;
+  }
+
+  .grid-layer,
+  .grid-spot,
+  .grid-cell {
+    position: absolute;
+  }
+
+  .grid-layer,
+  .grid-spot {
+    inset: 0;
+  }
+
+  .grid-layer {
+    background-size: 64px 64px;
+  }
+
+  .grid-base {
+    background-image:
+      linear-gradient(rgba(0, 128, 106, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 128, 106, 0.045) 1px, transparent 1px);
+  }
+
+  :global(.dark) .grid-base {
+    background-image:
+      linear-gradient(rgba(0, 212, 170, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 170, 0.028) 1px, transparent 1px);
+  }
+
+  .grid-glow,
+  .grid-spot,
+  .grid-cell {
+    opacity: 0;
+    transition: opacity 280ms ease;
+  }
+
+  .grid-glow {
+    background-image:
+      linear-gradient(rgba(0, 110, 90, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 110, 90, 0.16) 1px, transparent 1px);
+    -webkit-mask-image: radial-gradient(420px circle at var(--mx) var(--my), #000 0%, transparent 72%);
+    mask-image: radial-gradient(420px circle at var(--mx) var(--my), #000 0%, transparent 72%);
+  }
+
+  :global(.dark) .grid-glow {
+    background-image:
+      linear-gradient(rgba(0, 212, 170, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 170, 0.16) 1px, transparent 1px);
+  }
+
+  .grid-spot {
+    background: radial-gradient(300px circle at var(--mx) var(--my), rgba(0, 168, 130, 0.05), transparent 70%);
+  }
+
+  :global(.dark) .grid-spot {
+    background: radial-gradient(340px circle at var(--mx) var(--my), rgba(0, 212, 170, 0.045), transparent 70%);
+  }
+
+  .grid-cell {
+    top: var(--cy);
+    left: var(--cx);
+    width: 64px;
+    height: 64px;
+    border: 1px solid rgba(0, 120, 100, 0.22);
+    background: rgba(0, 168, 130, 0.035);
+  }
+
+  :global(.dark) .grid-cell {
+    border-color: rgba(0, 212, 170, 0.22);
+    background: rgba(0, 212, 170, 0.03);
+  }
+
+  .site-grid.is-active .grid-glow,
+  .site-grid.is-active .grid-spot,
+  .site-grid.is-active .grid-cell {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .grid-glow,
+    .grid-spot,
+    .grid-cell {
+      display: none;
+    }
+  }
+</style>
