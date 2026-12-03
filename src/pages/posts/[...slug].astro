@@ -1,10 +1,10 @@
 ---
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import { formatPostDate, getListedPosts } from '../../lib/posts';
+import { formatPostDate, getAllPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await getListedPosts();
+  const posts = await getAllPosts();
 
   return posts.map((post) => ({
     params: { slug: post.id },
@@ -18,7 +18,7 @@ const date = formatPostDate(post.data.date);
 const dateTime = post.data.date.toISOString().slice(0, 10);
 ---
 
-<Layout title={`${post.data.title} — Sandeep Dinesh`} description={post.data.description}>
+<Layout title={`${post.data.title} — Sandeep Dinesh`} description={post.data.description} noindex={post.data.draft}>
   <article class="relative mx-auto max-w-3xl px-4 py-24">
     <a
       href="/#Posts"
@@ -32,7 +32,7 @@ const dateTime = post.data.date.toISOString().slice(0, 10);
 
     {post.data.draft && (
       <p class="mt-8 flex w-fit rounded-full border border-cyber-purple/40 bg-cyber-purple/10 px-3 py-1 text-xs font-medium uppercase tracking-wide text-cyber-purple">
-        Draft — only visible locally
+        Draft
       </p>
     )}
 

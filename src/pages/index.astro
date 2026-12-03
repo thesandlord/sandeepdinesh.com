@@ -111,22 +111,29 @@ const sections = [
           date: formatPostDate(post.data.date),
           dateTime: post.data.date.toISOString().slice(0, 10),
           badge: post.data.draft ? 'Draft' : undefined,
+          sortDate: post.data.date.getTime(),
         }))
       : [];
 
-    const linkedCards = data.map((item) => ({
-      title: item.Title,
-      description: item.Description,
-      image: item.Image,
-      link: item.Link,
-      external: true,
-      cta: key === 'Posts' ? 'Read on Medium' : undefined,
-      date: undefined,
-      dateTime: undefined,
-      badge: undefined,
-    }));
+    const linkedCards = data.map((item) => {
+      const published = item.Date ? new Date(`${item.Date}T00:00:00Z`) : undefined;
+      return {
+        title: item.Title,
+        description: item.Description,
+        image: item.Image,
+        link: item.Link,
+        external: true,
+        cta: key === 'Posts' ? 'Read on Medium' : undefined,
+        date: published ? formatPostDate(published) : undefined,
+        dateTime: item.Date,
+        badge: undefined,
+        sortDate: published?.getTime() ?? 0,
+      };
+    });
 
-    const cards = [...localCards, ...linkedCards];
+    const cards = key === 'Posts'
+      ? [...localCards, ...linkedCards].sort((a, b) => b.sortDate - a.sortDate)
+      : linkedCards;
 
     return (
       <section id={key} class="relative py-16 sm:py-24">
