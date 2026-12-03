@@ -2,7 +2,10 @@
 import ProjectCard from '../components/ProjectCard.astro';
 import SocialLink from '../components/SocialLink.astro';
 import { aboutText, content } from '../data/content';
+import { formatPostDate, getListedPosts } from '../lib/posts';
 import Layout from '../layouts/Layout.astro';
+
+const localPosts = await getListedPosts();
 
 const sections = [
   { key: 'Projects', data: content.Projects, icon: '⚡' },
@@ -13,28 +16,6 @@ const sections = [
 ---
 
 <Layout title="Sandeep Dinesh">
-  <!-- Animated background -->
-  <div class="fixed inset-0 -z-10 overflow-hidden">
-    <!-- Dark mode background -->
-    <div class="absolute inset-0 bg-gradient-to-b from-cyber-darker via-cyber-dark to-cyber-darker dark:block hidden"></div>
-    <!-- Light mode background -->
-    <div class="absolute inset-0 bg-gradient-to-b from-light-muted via-light-bg to-light-muted dark:hidden block"></div>
-    
-    <!-- Accent blurs - dark mode -->
-    <div class="absolute inset-0 opacity-30 dark:block hidden">
-      <div class="absolute top-0 left-1/4 h-96 w-96 rounded-full bg-cyber-purple/20 blur-[128px]"></div>
-      <div class="absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-cyber-accent/10 blur-[128px]"></div>
-    </div>
-    <!-- Accent blurs - light mode -->
-    <div class="absolute inset-0 opacity-40 dark:hidden block">
-      <div class="absolute top-0 left-1/4 h-96 w-96 rounded-full bg-cyber-purple/30 blur-[128px]"></div>
-      <div class="absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-cyber-accent/20 blur-[128px]"></div>
-    </div>
-    
-    <!-- Grid pattern -->
-    <div class="absolute inset-0 bg-[linear-gradient(rgba(0,212,170,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,212,170,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(0,212,170,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,212,170,0.03)_1px,transparent_1px)] bg-[size:64px_64px]"></div>
-  </div>
-
   <!-- Hero Section -->
   <section class="relative min-h-screen flex flex-col">
 
@@ -118,29 +99,64 @@ const sections = [
   </section>
 
   <!-- Content Sections -->
-  {sections.map(({ key, data, icon }) => (
-    <section id={key} class="relative py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl px-4">
-        <div class="mb-12 flex items-center gap-4">
-          <span class="text-3xl">{icon}</span>
-          <h2 class="font-display text-3xl font-bold text-light-text dark:text-white sm:text-4xl">{key}</h2>
-          <div class="h-px flex-1 bg-gradient-to-r from-cyber-accent/50 to-transparent"></div>
+  {sections.map(({ key, data, icon }) => {
+    const localCards = key === 'Posts'
+      ? localPosts.map((post) => ({
+          title: post.data.title,
+          description: post.data.description,
+          image: post.data.image,
+          link: `/posts/${post.id}`,
+          external: false,
+          cta: 'Read post',
+          date: formatPostDate(post.data.date),
+          dateTime: post.data.date.toISOString().slice(0, 10),
+          badge: post.data.draft ? 'Draft' : undefined,
+        }))
+      : [];
+
+    const linkedCards = data.map((item) => ({
+      title: item.Title,
+      description: item.Description,
+      image: item.Image,
+      link: item.Link,
+      external: true,
+      cta: key === 'Posts' ? 'Read on Medium' : undefined,
+      date: undefined,
+      dateTime: undefined,
+      badge: undefined,
+    }));
+
+    const cards = [...localCards, ...linkedCards];
+
+    return (
+      <section id={key} class="relative py-16 sm:py-24">
+        <div class="mx-auto max-w-6xl px-4">
+          <div class="mb-12 flex items-center gap-4">
+            <span class="text-3xl">{icon}</span>
+            <h2 class="font-display text-3xl font-bold text-light-text dark:text-white sm:text-4xl">{key}</h2>
+            <div class="h-px flex-1 bg-gradient-to-r from-cyber-accent/50 to-transparent"></div>
+          </div>
+
+          <div class="grid gap-6">
+            {cards.map((item, index) => (
+              <ProjectCard
+                title={item.title}
+                description={item.description}
+                image={item.image}
+                link={item.link}
+                external={item.external}
+                cta={item.cta}
+                date={item.date}
+                dateTime={item.dateTime}
+                badge={item.badge}
+                delay={index * 100}
+              />
+            ))}
+          </div>
         </div>
-        
-        <div class="grid gap-6">
-          {data.map((item, index) => (
-            <ProjectCard
-              title={item.Title}
-              description={item.Description}
-              image={item.Image}
-              link={item.Link}
-              delay={index * 100}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
-  ))}
+      </section>
+    );
+  })}
 
   <!-- Footer -->
   <footer class="border-t border-light-border dark:border-white/10 bg-light-muted/50 dark:bg-cyber-darker/50 py-12 backdrop-blur-sm">

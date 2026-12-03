@@ -2,38 +2,73 @@
 interface Props {
   title: string;
   description: string;
-  image: string;
+  image?: string;
   link: string;
   delay?: number;
+  external?: boolean;
+  cta?: string;
+  date?: string;
+  dateTime?: string;
+  badge?: string;
 }
 
-const { title, description, image, link, delay = 0 } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  link,
+  delay = 0,
+  external = true,
+  cta = 'View Project',
+  date,
+  dateTime,
+  badge,
+} = Astro.props;
 ---
 
-<a 
+<a
   href={link}
-  target="_blank"
-  rel="noopener noreferrer"
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
   class="project-card group block opacity-0"
   style={`animation-delay: ${delay}ms`}
 >
   <div class="relative overflow-hidden rounded-xl border border-light-border dark:border-white/10 bg-gradient-to-br from-light-surface dark:from-white/5 to-transparent backdrop-blur-sm transition-all duration-500 hover:border-cyber-accent/50 hover:shadow-lg hover:shadow-cyber-accent/10">
     <div class="absolute inset-0 bg-gradient-to-r from-cyber-accent/5 to-cyber-purple/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
-    
+
     <div class="flex flex-col md:flex-row">
       <div class="relative flex-shrink-0 overflow-hidden md:w-48">
         <div class="aspect-video md:aspect-square w-full">
-          <img 
-            src={image} 
-            alt={title}
-            class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-            loading="lazy"
-          />
+          {image ? (
+            <img
+              src={image}
+              alt={title}
+              class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+              loading="lazy"
+            />
+          ) : (
+            <div class="relative h-full w-full bg-light-muted dark:bg-white/5">
+              <div class="absolute inset-0 bg-[linear-gradient(rgba(0,212,170,0.22)_1px,transparent_1px),linear-gradient(90deg,rgba(0,212,170,0.22)_1px,transparent_1px)] bg-[size:16px_16px]"></div>
+              <div class="relative flex h-full items-center justify-center font-display text-4xl font-bold text-cyber-accent">
+                {title.charAt(0)}
+              </div>
+            </div>
+          )}
         </div>
         <div class="absolute inset-0 bg-gradient-to-r from-transparent to-light-surface/80 dark:to-cyber-dark/80 md:block hidden"></div>
       </div>
-      
+
       <div class="flex flex-1 flex-col justify-center p-5 md:p-6">
+        {(date || badge) && (
+          <div class="mb-2 flex items-center gap-2 text-xs uppercase tracking-wide text-light-text-muted dark:text-gray-500">
+            {badge && (
+              <span class="rounded-full border border-cyber-purple/40 bg-cyber-purple/10 px-2 py-0.5 text-cyber-purple">
+                {badge}
+              </span>
+            )}
+            {date && <time datetime={dateTime}>{date}</time>}
+          </div>
+        )}
         <h4 class="font-display text-lg font-semibold text-light-text dark:text-white transition-colors duration-300 group-hover:text-cyber-accent md:text-xl">
           {title}
         </h4>
@@ -41,7 +76,7 @@ const { title, description, image, link, delay = 0 } = Astro.props;
           {description}
         </p>
         <div class="mt-4 flex items-center gap-2 text-xs text-cyber-accent opacity-0 transition-all duration-300 group-hover:opacity-100">
-          <span>View Project</span>
+          <span>{cta}</span>
           <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
           </svg>
@@ -55,7 +90,7 @@ const { title, description, image, link, delay = 0 } = Astro.props;
   .project-card {
     animation: slideUp 0.6s ease-out forwards;
   }
-  
+
   @keyframes slideUp {
     0% {
       opacity: 0;
