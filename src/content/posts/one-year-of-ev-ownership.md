@@ -2,6 +2,7 @@
 title: "The Good, the Bad, and the Ugly: One Year of EV Ownership"
 description: "A year with a Chevy Bolt in California. EVs are better to drive. Charging is still the part that takes a priesthood."
 date: 2024-01-01
+image: /posts/ev-ownership/card.jpg
 ---
 
 On Jan 1st, 2023 at 8am in the morning, my wife and I were waiting for the local Chevy dealership to open so we could buy her a new Bolt EV. We had been a one car household for years, but with a new job it just wasn't practical anymore.
