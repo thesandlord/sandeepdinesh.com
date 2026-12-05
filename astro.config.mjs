@@ -1,10 +1,12 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
+import { remarkMarginComments } from './src/plugins/remark-margin-comments.js';
 
 export default defineConfig({
   integrations: [tailwind()],
   output: 'static',
   markdown: {
+    remarkPlugins: [remarkMarginComments],
     shikiConfig: {
       themes: {
         light: 'github-light',

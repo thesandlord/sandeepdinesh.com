@@ -19,48 +19,216 @@ const dateTime = post.data.date.toISOString().slice(0, 10);
 ---
 
 <Layout title={`${post.data.title} — Sandeep Dinesh`} description={post.data.description} noindex={post.data.draft}>
-  <article class="relative mx-auto max-w-3xl px-4 py-24">
-    <a
-      href="/#Posts"
-      class="inline-flex items-center gap-2 text-sm text-light-text-muted transition-colors hover:text-cyber-accent dark:text-gray-400"
-    >
-      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-      </svg>
-      Posts
-    </a>
+  <article class="post relative mx-auto px-4 py-24">
+    <div class="post-header">
+      <a
+        href="/#Posts"
+        class="inline-flex items-center gap-2 text-sm text-light-text-muted transition-colors hover:text-cyber-accent dark:text-gray-400"
+      >
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        Posts
+      </a>
 
-    {post.data.draft && (
-      <p class="mt-8 flex w-fit rounded-full border border-cyber-purple/40 bg-cyber-purple/10 px-3 py-1 text-xs font-medium uppercase tracking-wide text-cyber-purple">
-        Draft
+      {post.data.draft && (
+        <p class="mt-8 flex w-fit rounded-full border border-cyber-purple/40 bg-cyber-purple/10 px-3 py-1 text-xs font-medium uppercase tracking-wide text-cyber-purple">
+          Draft
+        </p>
+      )}
+
+      <h1 class="mt-6 font-display text-4xl font-bold tracking-tight text-light-text dark:text-white sm:text-5xl">
+        {post.data.title}
+      </h1>
+      <time datetime={dateTime} class="mt-4 block text-sm text-light-text-muted dark:text-gray-500">
+        {date}
+      </time>
+      <p class="mt-6 text-lg leading-relaxed text-light-text-muted dark:text-gray-300">
+        {post.data.description}
       </p>
-    )}
 
-    <h1 class="mt-6 font-display text-4xl font-bold tracking-tight text-light-text dark:text-white sm:text-5xl">
-      {post.data.title}
-    </h1>
-    <time datetime={dateTime} class="mt-4 block text-sm text-light-text-muted dark:text-gray-500">
-      {date}
-    </time>
-    <p class="mt-6 text-lg leading-relaxed text-light-text-muted dark:text-gray-300">
-      {post.data.description}
-    </p>
-
-    {post.data.image && (
-      <img
-        src={post.data.image}
-        alt=""
-        class="mt-8 w-full rounded-xl border border-light-border dark:border-white/10"
-      />
-    )}
+      {post.data.image && (
+        <img
+          src={post.data.image}
+          alt=""
+          class="mt-8 aspect-video w-full rounded-xl border border-light-border object-cover object-center dark:border-white/10"
+        />
+      )}
+    </div>
 
     <div class="post-body mt-10">
       <Content />
     </div>
   </article>
+  <nav class="post-toc" aria-label="On this page"></nav>
 </Layout>
 
 <style>
+  .post-body :global(figure.outlet) {
+    margin: 1.5rem auto;
+    max-width: 16rem;
+    border: 1px solid #e4e4e7;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    padding: 0.75rem;
+  }
+
+  :global(.dark) .post-body :global(figure.outlet) {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .post-body :global(figure.outlet img) {
+    margin: 0;
+    border-radius: 0.35rem;
+  }
+
+  .post-body :global(.outlet-pair) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .post-body :global(.outlet-pair figure.outlet) {
+    max-width: none;
+    margin: 0;
+  }
+
+  .post-body :global(.annotated) {
+    margin: 0 0 1.15rem;
+  }
+
+  .post-body :global(.annotated:has(h2)) {
+    margin-top: 2.25rem;
+  }
+
+  .post-body :global(.annotated:has(h3)) {
+    margin-top: 1.75rem;
+  }
+
+  .post-body :global(.annotated-text) {
+    position: relative;
+    margin-left: -0.7rem;
+    border-radius: 0.45rem;
+    background: rgba(0, 168, 130, 0.07);
+    padding: 0.25rem 0.55rem 0.25rem 0.85rem;
+  }
+
+  :global(.dark) .post-body :global(.annotated-text) {
+    background: rgba(0, 212, 170, 0.08);
+  }
+
+  .post-body :global(.annotated-text::before) {
+    content: "";
+    position: absolute;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    left: 0.28rem;
+    width: 2px;
+    border-radius: 2px;
+    background: #00a882;
+  }
+
+  :global(.dark) .post-body :global(.annotated-text::before) {
+    background: #00d4aa;
+  }
+
+  .post-body :global(.annotated:hover .annotated-text) {
+    background: rgba(0, 168, 130, 0.13);
+  }
+
+  :global(.dark) .post-body :global(.annotated:hover .annotated-text) {
+    background: rgba(0, 212, 170, 0.14);
+  }
+
+  .post-body :global(.annotated-text > :first-child) {
+    margin-top: 0;
+  }
+
+  .post-body :global(.annotated-text > :last-child) {
+    margin-bottom: 0;
+  }
+
+  .post-body :global(.margin-comment) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.65rem;
+  }
+
+  .post-body :global(.margin-note) {
+    position: relative;
+    border-radius: 0.7rem;
+    background: rgba(0, 168, 130, 0.07);
+    padding: 0.7rem 0.85rem 0.75rem 1rem;
+  }
+
+  :global(.dark) .post-body :global(.margin-note) {
+    background: rgba(0, 212, 170, 0.08);
+  }
+
+  .post-body :global(.annotated:hover .margin-note) {
+    background: rgba(0, 168, 130, 0.13);
+  }
+
+  :global(.dark) .post-body :global(.annotated:hover .margin-note) {
+    background: rgba(0, 212, 170, 0.14);
+  }
+
+  .post-body :global(.margin-note::before) {
+    content: "";
+    position: absolute;
+    top: 0.7rem;
+    bottom: 0.7rem;
+    left: 0.4rem;
+    width: 2px;
+    border-radius: 2px;
+    background: #00a882;
+  }
+
+  :global(.dark) .post-body :global(.margin-note::before) {
+    background: #00d4aa;
+  }
+
+  .post-body :global(.margin-note-label) {
+    margin: 0 0 0.35rem;
+    font-family: Outfit, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #00a882;
+  }
+
+  :global(.dark) .post-body :global(.margin-note-label) {
+    color: #00d4aa;
+  }
+
+  .post-body :global(.margin-note-body) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .post-body :global(.margin-note-body p),
+  .post-body :global(.margin-note-body li) {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .post-body :global(.margin-note-body p) {
+    margin: 0 0 0.55rem;
+  }
+
+  .post-body :global(.margin-note-body p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .post-body :global(.margin-note-body ul),
+  .post-body :global(.margin-note-body ol) {
+    margin: 0 0 0.55rem;
+  }
+
   .post-body :global(h1),
   .post-body :global(h2),
   .post-body :global(h3) {
@@ -85,11 +253,13 @@ const dateTime = post.data.date.toISOString().slice(0, 10);
   .post-body :global(h2) {
     margin: 2.25rem 0 0.75rem;
     font-size: 1.6rem;
+    scroll-margin-top: 1.5rem;
   }
 
   .post-body :global(h3) {
     margin: 1.75rem 0 0.5rem;
     font-size: 1.25rem;
+    scroll-margin-top: 1.5rem;
   }
 
   .post-body :global(p),
@@ -204,5 +374,358 @@ const dateTime = post.data.date.toISOString().slice(0, 10);
 
   :global(.dark) .post-body :global(hr) {
     border-top-color: rgba(255, 255, 255, 0.1);
+  }
+</style>
+
+<style is:global>
+  .post {
+    max-width: 48rem;
+  }
+
+  @media (min-width: 1200px) {
+    .post:has(.annotated) {
+      max-width: 72rem;
+    }
+
+    .post:has(.annotated) .post-header {
+      max-width: 48rem;
+    }
+
+    .post:has(.annotated) .post-body {
+      display: grid;
+      grid-template-columns: minmax(0, 48rem) minmax(13rem, 16rem);
+      column-gap: 2.5rem;
+      align-items: start;
+    }
+
+    .post:has(.annotated) .post-body > *:not(.annotated) {
+      grid-column: 1;
+    }
+
+    .post:has(.annotated) .post-body > .annotated {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: subgrid;
+      column-gap: 2.5rem;
+      align-items: start;
+    }
+
+    .post:has(.annotated) .annotated-text {
+      grid-column: 1;
+      min-width: 0;
+    }
+
+    .post:has(.annotated) .margin-comment {
+      grid-column: 2;
+      margin-top: 0.2rem;
+    }
+
+    .post:has(.annotated) .post-body > .annotated-unanchored {
+      grid-column: 1;
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const toc = document.querySelector('.post-toc');
+  const headings = [...document.querySelectorAll('.post-body h2')].filter(
+    (heading) => !heading.closest('.margin-note'),
+  );
+
+  if (toc && headings.length > 1) {
+    const usedIds = new Set(
+      [...document.querySelectorAll('[id]')].map((element) => element.id),
+    );
+
+    function slugify(value) {
+      const base = value
+        .toLowerCase()
+        .replace(/['’]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      return base || 'section';
+    }
+
+    function uniqueId(value) {
+      const base = slugify(value);
+      let id = base;
+      let n = 2;
+      while (usedIds.has(id)) {
+        id = `${base}-${n}`;
+        n += 1;
+      }
+      usedIds.add(id);
+      return id;
+    }
+
+    const sections = headings.map((heading) => {
+      if (!heading.id) heading.id = uniqueId(heading.textContent ?? '');
+      const label = (heading.textContent ?? '').replace(/\s+/g, ' ').trim();
+
+      const section = document.createElement('div');
+      section.className = 'post-toc-section';
+
+      const link = document.createElement('a');
+      link.className = 'post-toc-link';
+      link.href = `#${heading.id}`;
+
+      const tick = document.createElement('span');
+      tick.className = 'post-toc-tick';
+      tick.setAttribute('aria-hidden', 'true');
+
+      const text = document.createElement('span');
+      text.className = 'post-toc-label';
+      text.textContent = label;
+      text.title = label;
+
+      link.append(tick, text);
+
+      const minors = document.createElement('div');
+      minors.className = 'post-toc-minors';
+
+      section.append(link, minors);
+      toc.append(section);
+
+      return { heading, section, minors, label };
+    });
+
+    const body = document.querySelector('.post-body');
+
+    function place(element) {
+      return element.getBoundingClientRect().top + window.scrollY;
+    }
+
+    function sectionEnd(index) {
+      if (index < sections.length - 1) return place(sections[index + 1].heading);
+      return place(body) + body.offsetHeight;
+    }
+
+    function buildTicks() {
+      sections.forEach((entry, index) => {
+        const start = place(entry.heading);
+        const end = sectionEnd(index);
+        const count = Math.min(5, Math.max(0, Math.round((end - start) / 420) - 1));
+        entry.minors.replaceChildren();
+        for (let i = 0; i < count; i += 1) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'post-toc-minor';
+          button.setAttribute('aria-label', `Jump ahead in ${entry.label}`);
+          button.addEventListener('click', () => {
+            const nextStart = place(entry.heading);
+            const span = Math.max(sectionEnd(index) - nextStart, 1);
+            const top = nextStart + ((i + 0.5) / count) * span - 24;
+            window.scrollTo({ top, behavior: 'smooth' });
+          });
+          entry.minors.append(button);
+        }
+      });
+    }
+
+    let frame = 0;
+
+    function update() {
+      frame = 0;
+      const marker = window.scrollY + Math.min(180, window.innerHeight * 0.28);
+      const show = window.scrollY > 40;
+      toc.classList.toggle('is-visible', show);
+
+      let active = 0;
+      sections.forEach((entry, index) => {
+        if (place(entry.heading) <= marker) active = index;
+      });
+
+      sections.forEach((entry, index) => {
+        const isActive = index === active;
+        entry.section.classList.toggle('is-active', isActive);
+        const ticks = [...entry.minors.children];
+        if (!isActive || ticks.length === 0) {
+          ticks.forEach((tick) => {
+            tick.classList.remove('is-current', 'is-read');
+          });
+          return;
+        }
+
+        const start = place(entry.heading);
+        const span = Math.max(sectionEnd(index) - start, 1);
+        const progress = Math.min(1, Math.max(0, (marker - start) / span));
+        const current = Math.min(ticks.length - 1, Math.floor(progress * ticks.length));
+        ticks.forEach((tick, tickIndex) => {
+          tick.classList.toggle('is-current', tickIndex === current);
+          tick.classList.toggle('is-read', tickIndex < current);
+        });
+      });
+    }
+
+    function requestUpdate() {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    }
+
+    buildTicks();
+    toc.classList.add('is-ready');
+    update();
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', () => {
+      buildTicks();
+      requestUpdate();
+    });
+  }
+</script>
+
+<style is:global>
+  .post-toc {
+    display: none;
+  }
+
+  @media (min-width: 1280px) {
+    .post-toc.is-ready {
+      position: fixed;
+      z-index: 30;
+      top: 50%;
+      left: calc(50% + 24rem + 1.75rem);
+      display: flex;
+      width: 14rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.9rem;
+      transform: translateY(-50%);
+      color: #71717a;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .post-toc.is-ready.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    body:has(.annotated) .post-toc.is-ready {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1720px) {
+    body:has(.annotated) .post-toc.is-ready {
+      display: flex;
+      left: calc(50% + 36rem + 1.5rem);
+    }
+  }
+
+  .post-toc-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .post-toc-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: inherit;
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.45;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .post-toc-label,
+  .post-toc-tick {
+    transform-origin: left center;
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .post-toc-label {
+    display: block;
+    max-width: 11rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .post-toc-tick {
+    flex: none;
+    width: 0.9rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .post-toc-section:hover .post-toc-link,
+  .post-toc-section.is-active .post-toc-link {
+    color: #18181b;
+  }
+
+  html.dark .post-toc-section:hover .post-toc-link,
+  html.dark .post-toc-section.is-active .post-toc-link {
+    color: #ffffff;
+  }
+
+  .post-toc-section:hover .post-toc-label {
+    transform: scale(1.08);
+  }
+
+  .post-toc-section:hover .post-toc-tick {
+    transform: scaleX(1.45);
+  }
+
+  .post-toc-minors {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .post-toc-minors:empty {
+    display: none;
+  }
+
+  .post-toc-minor {
+    box-sizing: content-box;
+    width: 0.45rem;
+    height: 1px;
+    margin: 0;
+    padding: 3px 0;
+    border: 0;
+    background-color: currentColor;
+    background-clip: content-box;
+    opacity: 0.4;
+    cursor: pointer;
+    transform-origin: left center;
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease;
+  }
+
+  .post-toc-section.is-active .post-toc-minor.is-read {
+    opacity: 0.72;
+  }
+
+  .post-toc-section.is-active .post-toc-minor.is-current {
+    opacity: 1;
+    transform: scaleX(2.2);
+  }
+
+  .post-toc-minor:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-toc-section:hover .post-toc-label,
+    .post-toc-section:hover .post-toc-tick,
+    .post-toc-section.is-active .post-toc-minor.is-current {
+      transform: none;
+    }
+  }
+
+  @media print {
+    .post-toc {
+      display: none;
+    }
   }
 </style>
