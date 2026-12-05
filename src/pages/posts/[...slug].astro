@@ -19,40 +19,42 @@ const dateTime = post.data.date.toISOString().slice(0, 10);
 ---
 
 <Layout title={`${post.data.title} — Sandeep Dinesh`} description={post.data.description} noindex={post.data.draft}>
-  <article class="relative mx-auto max-w-3xl px-4 py-24">
-    <a
-      href="/#Posts"
-      class="inline-flex items-center gap-2 text-sm text-light-text-muted transition-colors hover:text-cyber-accent dark:text-gray-400"
-    >
-      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-      </svg>
-      Posts
-    </a>
+  <article class="post relative mx-auto px-4 py-24">
+    <div class="post-header">
+      <a
+        href="/#Posts"
+        class="inline-flex items-center gap-2 text-sm text-light-text-muted transition-colors hover:text-cyber-accent dark:text-gray-400"
+      >
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        Posts
+      </a>
 
-    {post.data.draft && (
-      <p class="mt-8 flex w-fit rounded-full border border-cyber-purple/40 bg-cyber-purple/10 px-3 py-1 text-xs font-medium uppercase tracking-wide text-cyber-purple">
-        Draft
+      {post.data.draft && (
+        <p class="mt-8 flex w-fit rounded-full border border-cyber-purple/40 bg-cyber-purple/10 px-3 py-1 text-xs font-medium uppercase tracking-wide text-cyber-purple">
+          Draft
+        </p>
+      )}
+
+      <h1 class="mt-6 font-display text-4xl font-bold tracking-tight text-light-text dark:text-white sm:text-5xl">
+        {post.data.title}
+      </h1>
+      <time datetime={dateTime} class="mt-4 block text-sm text-light-text-muted dark:text-gray-500">
+        {date}
+      </time>
+      <p class="mt-6 text-lg leading-relaxed text-light-text-muted dark:text-gray-300">
+        {post.data.description}
       </p>
-    )}
 
-    <h1 class="mt-6 font-display text-4xl font-bold tracking-tight text-light-text dark:text-white sm:text-5xl">
-      {post.data.title}
-    </h1>
-    <time datetime={dateTime} class="mt-4 block text-sm text-light-text-muted dark:text-gray-500">
-      {date}
-    </time>
-    <p class="mt-6 text-lg leading-relaxed text-light-text-muted dark:text-gray-300">
-      {post.data.description}
-    </p>
-
-    {post.data.image && (
-      <img
-        src={post.data.image}
-        alt=""
-        class="mt-8 w-full rounded-xl border border-light-border dark:border-white/10"
-      />
-    )}
+      {post.data.image && (
+        <img
+          src={post.data.image}
+          alt=""
+          class="mt-8 w-full rounded-xl border border-light-border dark:border-white/10"
+        />
+      )}
+    </div>
 
     <div class="post-body mt-10">
       <Content />
@@ -61,6 +63,171 @@ const dateTime = post.data.date.toISOString().slice(0, 10);
 </Layout>
 
 <style>
+  .post-body :global(figure.outlet) {
+    margin: 1.5rem auto;
+    max-width: 16rem;
+    border: 1px solid #e4e4e7;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    padding: 0.75rem;
+  }
+
+  :global(.dark) .post-body :global(figure.outlet) {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .post-body :global(figure.outlet img) {
+    margin: 0;
+    border-radius: 0.35rem;
+  }
+
+  .post-body :global(.outlet-pair) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .post-body :global(.outlet-pair figure.outlet) {
+    max-width: none;
+    margin: 0;
+  }
+
+  .post-body :global(.annotated) {
+    margin: 0 0 1.15rem;
+  }
+
+  .post-body :global(.annotated:has(h2)) {
+    margin-top: 2.25rem;
+  }
+
+  .post-body :global(.annotated:has(h3)) {
+    margin-top: 1.75rem;
+  }
+
+  .post-body :global(.annotated-text) {
+    position: relative;
+    margin-left: -0.7rem;
+    border-radius: 0.45rem;
+    background: rgba(0, 168, 130, 0.07);
+    padding: 0.25rem 0.55rem 0.25rem 0.85rem;
+  }
+
+  :global(.dark) .post-body :global(.annotated-text) {
+    background: rgba(0, 212, 170, 0.08);
+  }
+
+  .post-body :global(.annotated-text::before) {
+    content: "";
+    position: absolute;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    left: 0.28rem;
+    width: 2px;
+    border-radius: 2px;
+    background: #00a882;
+  }
+
+  :global(.dark) .post-body :global(.annotated-text::before) {
+    background: #00d4aa;
+  }
+
+  .post-body :global(.annotated:hover .annotated-text) {
+    background: rgba(0, 168, 130, 0.13);
+  }
+
+  :global(.dark) .post-body :global(.annotated:hover .annotated-text) {
+    background: rgba(0, 212, 170, 0.14);
+  }
+
+  .post-body :global(.annotated-text > :first-child) {
+    margin-top: 0;
+  }
+
+  .post-body :global(.annotated-text > :last-child) {
+    margin-bottom: 0;
+  }
+
+  .post-body :global(.margin-comment) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.65rem;
+  }
+
+  .post-body :global(.margin-note) {
+    position: relative;
+    border-radius: 0.7rem;
+    background: rgba(0, 168, 130, 0.07);
+    padding: 0.7rem 0.85rem 0.75rem 1rem;
+  }
+
+  :global(.dark) .post-body :global(.margin-note) {
+    background: rgba(0, 212, 170, 0.08);
+  }
+
+  .post-body :global(.annotated:hover .margin-note) {
+    background: rgba(0, 168, 130, 0.13);
+  }
+
+  :global(.dark) .post-body :global(.annotated:hover .margin-note) {
+    background: rgba(0, 212, 170, 0.14);
+  }
+
+  .post-body :global(.margin-note::before) {
+    content: "";
+    position: absolute;
+    top: 0.7rem;
+    bottom: 0.7rem;
+    left: 0.4rem;
+    width: 2px;
+    border-radius: 2px;
+    background: #00a882;
+  }
+
+  :global(.dark) .post-body :global(.margin-note::before) {
+    background: #00d4aa;
+  }
+
+  .post-body :global(.margin-note-label) {
+    margin: 0 0 0.35rem;
+    font-family: Outfit, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #00a882;
+  }
+
+  :global(.dark) .post-body :global(.margin-note-label) {
+    color: #00d4aa;
+  }
+
+  .post-body :global(.margin-note-body) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .post-body :global(.margin-note-body p),
+  .post-body :global(.margin-note-body li) {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .post-body :global(.margin-note-body p) {
+    margin: 0 0 0.55rem;
+  }
+
+  .post-body :global(.margin-note-body p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .post-body :global(.margin-note-body ul),
+  .post-body :global(.margin-note-body ol) {
+    margin: 0 0 0.55rem;
+  }
+
   .post-body :global(h1),
   .post-body :global(h2),
   .post-body :global(h3) {
@@ -204,5 +371,55 @@ const dateTime = post.data.date.toISOString().slice(0, 10);
 
   :global(.dark) .post-body :global(hr) {
     border-top-color: rgba(255, 255, 255, 0.1);
+  }
+</style>
+
+<style is:global>
+  .post {
+    max-width: 48rem;
+  }
+
+  @media (min-width: 1200px) {
+    .post:has(.annotated) {
+      max-width: 72rem;
+    }
+
+    .post:has(.annotated) .post-header {
+      max-width: 48rem;
+    }
+
+    .post:has(.annotated) .post-body {
+      display: grid;
+      grid-template-columns: minmax(0, 48rem) minmax(13rem, 16rem);
+      column-gap: 2.5rem;
+      align-items: start;
+    }
+
+    .post:has(.annotated) .post-body > *:not(.annotated) {
+      grid-column: 1;
+    }
+
+    .post:has(.annotated) .post-body > .annotated {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: subgrid;
+      column-gap: 2.5rem;
+      align-items: start;
+    }
+
+    .post:has(.annotated) .annotated-text {
+      grid-column: 1;
+      min-width: 0;
+    }
+
+    .post:has(.annotated) .margin-comment {
+      grid-column: 2;
+      margin-top: 0.2rem;
+    }
+
+    .post:has(.annotated) .post-body > .annotated-unanchored {
+      grid-column: 1;
+      display: block;
+    }
   }
 </style>
